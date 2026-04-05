@@ -1,0 +1,12 @@
+# Build artifacts
+/target/
+
+# Config with real API keys
+config.toml
+
+# SQLite databases
+*.db
+!test.db
+*.db-journal
+*.db-wal
+*.db-shm
