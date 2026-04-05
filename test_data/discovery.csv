@@ -1,0 +1,11 @@
+id,name,url,picture_url,curator_preference
+101,Rosetta Stone,https://en.wikipedia.org/wiki/Rosetta_Stone,https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/960px-Rosetta_Stone.JPG,1.0
+102,Bust of Nefertiti,https://en.wikipedia.org/wiki/Bust_of_Nefertiti,https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Nofretete_Neues_Museum.jpg/960px-Nofretete_Neues_Museum.jpg,1.0
+103,Mask of Tutankhamun,https://en.wikipedia.org/wiki/Mask_of_Tutankhamun,https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/960px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg,1.0
+104,Ishtar Gate,https://en.wikipedia.org/wiki/Ishtar_Gate,https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Ishtar-gate-%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%B9%D8%B4%D8%AA%D8%A7%D8%B1.jpg/960px-Ishtar-gate-%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%B9%D8%B4%D8%AA%D8%A7%D8%B1.jpg,1.0
+105,Standard of Ur,https://en.wikipedia.org/wiki/Standard_of_Ur,https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Standard_of_Ur_-_War.jpg/960px-Standard_of_Ur_-_War.jpg,1.0
+106,Dead Sea Scrolls,https://en.wikipedia.org/wiki/Dead_Sea_Scrolls,https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Great_Isaiah_Scroll.jpg/960px-Great_Isaiah_Scroll.jpg,1.0
+107,Lamassu from Nimrud,https://en.wikipedia.org/wiki/Lamassu,https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Human_headed_winged_bull_facing.jpg/960px-Human_headed_winged_bull_facing.jpg,1.0
+108,Venus de Milo,https://en.wikipedia.org/wiki/Venus_de_Milo,https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Venus_de_Milo_Louvre_Ma399_n4.jpg/960px-Venus_de_Milo_Louvre_Ma399_n4.jpg,1.0
+109,Elgin Marbles (Parthenon Sculptures),https://en.wikipedia.org/wiki/Elgin_Marbles,https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Elgin_Marbles_east_pediment.jpg/960px-Elgin_Marbles_east_pediment.jpg,1.0
+110,Winged Victory of Samothrace,https://en.wikipedia.org/wiki/Winged_Victory_of_Samothrace,https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Nike_of_Samothrake_Louvre_Ma2369_n4.jpg/960px-Nike_of_Samothrake_Louvre_Ma2369_n4.jpg,1.0

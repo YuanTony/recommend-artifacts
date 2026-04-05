@@ -1,0 +1,117 @@
+# Artifacts Configuration
+#
+# Copy this file to config.toml and fill in your API keys:
+#   cp config.sample.toml config.toml
+
+# OpenAI-compatible text LLM endpoint (required)
+[llm]
+api_key = ""
+api_base = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+
+# OpenAI-compatible vision API endpoint (required)
+# Can point to the same or a different provider as [llm]
+[vision]
+api_key = ""
+api_base = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+
+# All prompts are required. Edit them to customize behavior.
+[prompts]
+
+# Vision prompt for analyzing artifact images
+# No placeholders — sent directly with the image
+image_analysis = "Describe this museum artifact in detail. Cover: physical appearance, materials, colors, textures, condition, artistic style, visible text or inscriptions, estimated dimensions, and craftsmanship details."
+
+# Extract meaningful content from raw web page text
+# Placeholders: {name}, {raw_text}
+content_extraction = """
+Extract the key information about this museum artifact from the following web page text. Focus on: physical description, materials, dimensions, date/period, origin/culture, provenance, exhibition history, and any scholarly notes. Ignore navigation, ads, footers, and unrelated content.
+
+Artifact name: {name}
+Web page text:
+{raw_text}
+
+Return only the extracted content as clean prose, 200-500 words."""
+
+# Synthesize a final description from available sources
+# Placeholders: {name}, {sources} (auto-filled with page_text and/or visual_analysis)
+description = """
+You are a museum curator and art historian. Write a comprehensive description (200-400 words) for this artifact.
+
+Artifact name: {name}
+
+{sources}
+
+Cover: physical appearance, materials, dimensions, historical context, cultural significance, artistic technique, provenance, and notable features. Write in a scholarly but accessible tone."""
+
+# Generate a shared taxonomy from all artifact descriptions
+# Placeholders: {items} (formatted list of all artifacts)
+taxonomy = """
+You are a museum curator and art historian. Below are artifacts from two collections (A and B). Create a shared taxonomy of tags for categorizing ALL items consistently.
+
+ARTIFACTS:
+{items}
+
+Generate 30-60 tags. Tags should be:
+- Lowercase, 1-3 words each
+- Specific enough to differentiate, general enough to span multiple items
+- Covering: culture/origin, geographic region, time period/era, material/medium, artistic technique, function/purpose, symbolism/iconography, artistic style, subject matter, preservation state
+
+Respond ONLY with a JSON array of tag strings."""
+
+# Tag a single item against the taxonomy
+# Placeholders: {taxonomy}, {name}, {description}
+tagging = """
+Tag this artifact using ONLY tags from the taxonomy. For each applicable tag, assign a weight:
+- 1.0 = defining characteristic
+- 0.5 = moderately relevant
+- 0.1 = barely applicable
+
+TAXONOMY: [{taxonomy}]
+
+Name: {name}
+Description: {description}
+
+Select 5-15 tags. Do NOT invent new tags.
+
+Respond ONLY with JSON: [{"tag": "example", "weight": 0.8}]"""
+
+# Generate a detailed write-up for each artifact
+# Placeholders: {name}, {visual_analysis}, {page_text}, {tags}
+detail = """
+Write a comprehensive, detailed description of this museum artifact. Structure it in three sections:
+
+## Visual Description
+Based on the visual analysis below, describe the artifact's physical appearance, materials, colors, textures, dimensions, condition, and craftsmanship in vivid detail.
+
+Visual analysis:
+{visual_analysis}
+
+## Background, History, and Significance
+Based on the web page content below, describe the artifact's historical context, cultural significance, the artist or culture that created it, its provenance, and why it matters.
+
+Web page content:
+{page_text}
+
+## Tag Analysis
+The artifact has been assigned the following semantic tags. For each tag, explain why it was assigned and how it relates to this specific artifact.
+
+Tags:
+{tags}
+
+Artifact name: {name}
+
+Write in a scholarly but accessible tone. Be thorough and specific."""
+
+# Generate a concise summary from the detail
+# Placeholders: {name}, {detail}
+summary = """
+Based on the detailed description below, write a single paragraph (3-5 sentences) summarizing the most important and interesting facts about this artifact. Include what it is, where it's from, its historical significance, and what makes it remarkable or unique.
+
+Artifact name: {name}
+
+Detailed description:
+{detail}
+
+Write the summary as a single paragraph. Be concise but engaging."""
